@@ -25,7 +25,7 @@ After running `bettermac.sh optimize --yes` on that machine (plus `--extra` for 
 ## Quick start (one-liner)
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/samaidev/bettermac/main/bettermac.sh -o /tmp/bettermac.sh && bash /tmp/bettermac.sh diagnose
+curl -fsSL https://raw.githubusercontent.com/582033/bettermac/main/bettermac.sh -o /tmp/bettermac.sh && bash /tmp/bettermac.sh diagnose
 ```
 
 Then optimize (interactive confirmation):
@@ -70,7 +70,7 @@ All in **your user domain only** (`launchctl disable gui/$UID/...` + `bootout`).
 | Proactive suggestions | `duetexpertd`, `proactived`, `proactiveeventtrackerd`, `suggestd`, `parsecd`, `parsec-fbf` |
 | Analytics / telemetry | `inputanalyticsd`, `geoanalyticsd`, `analyticsagent`, `feedbackd`, `triald`, `tipsd` |
 | Media analysis | `mediaanalysisd`, `photoanalysisd` |
-| Misc | `homed` (HomeKit), `replayd` (screen recording/capture agent) |
+| Misc | `homed` (HomeKit) |
 
 ### What you lose (be honest with yourself)
 
@@ -78,8 +78,9 @@ All in **your user domain only** (`launchctl disable gui/$UID/...` + `bootout`).
 - Apple Intelligence features (not supported on Intel anyway)
 - Photos face recognition / memories curation
 - HomeKit automation from this Mac
-- Screen-recording via the system capture pipeline (`replayd`) — third-party recorders that use their own capture may still work; **restore if you need system screen recording/sharing features**
 - Telemetry Apple uses to improve products
+
+> **Note:** `com.apple.replayd` is intentionally left enabled. On macOS 15 (Sequoia), disabling it breaks system screenshot / screen capture — `screencapture` fails with `could not create image from display`. This fork removed `replayd` from the disable list.
 
 **Not touched:** Spotlight file search (`mds`/`mds_stores`), iCloud, notifications, security services, Gatekeeper, Time Machine, anything system-wide.
 

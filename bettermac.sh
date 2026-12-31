@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # bettermac — one-shot macOS debloat & diagnostics for old / low-RAM Macs.
-# Repo: https://github.com/samaidev/bettermac
+# Repo: https://github.com/582033/bettermac (fork of https://github.com/samaidev/bettermac)
 #
 # Usage:
 #   bettermac.sh diagnose            # read-only health report (safe anywhere)
@@ -27,7 +27,7 @@
 #   * Skips anything not present on this macOS version.
 set -u
 
-VERSION="1.2.0"
+VERSION="1.2.1"
 STATE_DIR="$HOME/.bettermac"
 STATE_FILE="$STATE_DIR/disabled-services.txt"
 UI_STATE_FILE="$STATE_DIR/ui-tweaks.txt"
@@ -118,9 +118,11 @@ MEDIA_ANALYSIS="
 com.apple.mediaanalysisd
 com.apple.photoanalysisd
 "
+# NOTE: com.apple.replayd is intentionally NOT disabled. On macOS 15 (Sequoia)
+# disabling it breaks system screenshot / screen capture: screencapture fails
+# with "could not create image from display" (verified 2026-12-29).
 MISC_UNUSED="
 com.apple.homed
-com.apple.replayd
 "
 
 # Extra opt-in agents (deep profile). Feature losses documented in README.
@@ -139,7 +141,8 @@ com.apple.amp.mediasharingd
 ALL_SERVICES="$SIRI_SPEECH $APPLE_INTELLIGENCE $PROACTIVE_SUGGESTIONS $ANALYTICS_TELEMETRY $MEDIA_ANALYSIS $MISC_UNUSED"
 
 # Refuse to disable core per-user services even if passed via --extra.
-PROTECTED="com.apple.Finder com.apple.Dock com.apple.SystemUIServer com.apple.controlcenter com.apple.notificationcenterui com.apple.WindowManager com.apple.Spotlight com.apple.TextInputMenuAgent com.apple.TextInputSwitcher com.apple.security.keychain-circle-notification com.apple.trustd.agent com.apple.cloudd com.apple.nsurlsessiond"
+# com.apple.replayd is protected: disabling it breaks system screenshot/capture on macOS 15.
+PROTECTED="com.apple.Finder com.apple.Dock com.apple.SystemUIServer com.apple.controlcenter com.apple.notificationcenterui com.apple.WindowManager com.apple.Spotlight com.apple.TextInputMenuAgent com.apple.TextInputSwitcher com.apple.security.keychain-circle-notification com.apple.trustd.agent com.apple.cloudd com.apple.nsurlsessiond com.apple.replayd"
 
 is_protected() {
   local p
@@ -218,7 +221,7 @@ optimize() {
   log "== bettermac optimize =="
   log "Target: per-user background services ($DOMAIN). No sudo, reversible."
   if [ "$DRY_RUN" = 1 ]; then log "(dry run — nothing will be changed)"; fi
-  confirm "Disable Siri/voice, Apple Intelligence daemons, proactive suggestions, analytics/telemetry, photo/media analysis, homed/replayd?" || { log "Aborted."; exit 0; }
+  confirm "Disable Siri/voice, Apple Intelligence daemons, proactive suggestions, analytics/telemetry, photo/media analysis, homed?" || { log "Aborted."; exit 0; }
 
   log ""
   log "[1/4] Siri & speech"

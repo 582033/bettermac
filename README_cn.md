@@ -25,7 +25,7 @@
 ## 一键使用
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/samaidev/bettermac/main/bettermac.sh -o /tmp/bettermac.sh && bash /tmp/bettermac.sh diagnose
+curl -fsSL https://raw.githubusercontent.com/582033/bettermac/main/bettermac.sh -o /tmp/bettermac.sh && bash /tmp/bettermac.sh diagnose
 ```
 
 先诊断（只读、绝对安全），再优化（交互确认）：
@@ -70,7 +70,7 @@ bash /tmp/bettermac.sh optimize --yes --extra com.example.someagent
 | 主动建议 | `duetexpertd`、`proactived`、`proactiveeventtrackerd`、`suggestd`、`parsecd`、`parsec-fbf` |
 | 分析 / 遥测 | `inputanalyticsd`、`geoanalyticsd`、`analyticsagent`、`feedbackd`、`triald`、`tipsd` |
 | 媒体分析 | `mediaanalysisd`、`photoanalysisd` |
-| 其他 | `homed`（家庭 HomeKit）、`replayd`（系统录屏/捕捉代理） |
+| 其他 | `homed`（家庭 HomeKit） |
 
 ### 你会失去什么（先想清楚）
 
@@ -78,8 +78,9 @@ bash /tmp/bettermac.sh optimize --yes --extra com.example.someagent
 - Apple 智能相关功能（Intel 本来就不支持）
 - 照片的人脸识别 / 回忆精选
 - 这台 Mac 上的 HomeKit 自动化
-- 走系统捕捉管线的录屏（`replayd`）——**需要系统录屏/屏幕共享相关功能就先 restore**
 - 苹果用来改进产品的遥测数据
+
+> **说明：** `com.apple.replayd` 已特意保留不禁用。macOS 15 上禁用它会导致系统截图/抓屏失败——`screencapture` 报 `could not create image from display`。本修改版已把 `replayd` 从禁用列表中移除。
 
 **不会动的东西**：聚焦文件搜索（`mds`/`mds_stores`）、iCloud、通知、安全服务、Gatekeeper、时间机器，以及一切系统级（root）服务。
 
