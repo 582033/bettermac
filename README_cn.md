@@ -6,6 +6,21 @@
 
 不需要 sudo，不改 SIP，不动系统文件，完全可逆。对 AI 智能体友好（`--yes`、`--dry-run`、可审计的状态文件）。
 
+> **Fork 说明** —— 本仓库 fork 自 [samaidev/bettermac](https://github.com/samaidev/bettermac)（v1.2.0，MIT）。只改了一处行为，详见下方 [本 fork 的改动](#本-fork-的改动)。
+
+## 本 fork 的改动
+
+基于上游 `samaidev/bettermac` v1.2.0（commit `b5e1c2d`），本 fork 版本为 **v1.2.1**，改动如下：
+
+- **不再禁用 `com.apple.replayd`。** 上游 `optimize` 把 `com.apple.replayd` 列入 `MISC_UNUSED`，步骤 `[3/4]` 会对其执行 `launchctl disable` + `bootout`。在 macOS 15（Sequoia）上禁用它会导致系统抓屏/截图管线失效：`screencapture` 报 `could not create image from display`，依赖系统截图的 App（如微信截图）会卡死或超时（2026-12-29 在 macOS 15.8.3 上验证）。
+  - 从 `MISC_UNUSED` 中移除 `com.apple.replayd`。
+  - 把 `com.apple.replayd` 加入 `PROTECTED`，即使 `--extra com.apple.replayd` 也会被 `is_protected` 拒绝。
+  - `optimize` 确认语从 `homed/replayd?` 改为 `homed?`，并同步更新中英文 README。
+- 一键脚本 raw URL 和脚本头部 Repo 链接指向本 fork（`582033/bettermac`）。
+- `VERSION` 升为 `1.2.1`。
+
+除此之外（服务分组、`deep`、`restore`、`diagnose`、`status`、界面减负）与上游完全一致。其余 35 项被禁服务如需恢复，仍可按上游方式执行 `restore`。
+
 ## 为什么 CPU 不到 100% 还是卡？
 
 我们在一台 8GB 内存、跑 macOS 15.7 的 2013 款 MacBook Air（i7-4650U）上实测：

@@ -6,6 +6,21 @@
 
 No sudo. No SIP changes. No system files touched. Fully reversible. Agent-friendly (`--yes`, `--dry-run`, machine-readable state file).
 
+> **Fork notice** — This repo is a fork of [samaidev/bettermac](https://github.com/samaidev/bettermac) (v1.2.0, MIT). Only one behavioral change was made; see [Fork changes](#fork-changes).
+
+## Fork changes
+
+Based on upstream `samaidev/bettermac` v1.2.0 (commit `b5e1c2d`), this fork is **v1.2.1** and changes:
+
+- **`com.apple.replayd` is no longer disabled.** Upstream `optimize` listed `com.apple.replayd` in `MISC_UNUSED`, so step `[3/4]` ran `launchctl disable` + `bootout` on it. On macOS 15 (Sequoia) that breaks the system screen capture pipeline: `screencapture` fails with `could not create image from display`, and apps relying on system screenshots (e.g. WeChat screenshot) hang or time out (verified on macOS 15.8.3, 2026-12-29).
+  - Removed `com.apple.replayd` from `MISC_UNUSED`.
+  - Added `com.apple.replayd` to `PROTECTED`, so even `--extra com.apple.replayd` is refused by `is_protected`.
+  - Updated the `optimize` confirmation prompt (`homed/replayd?` → `homed?`) and the READMEs accordingly.
+- Quick-start raw URLs and the script header Repo link now point at this fork (`582033/bettermac`).
+- `VERSION` bumped to `1.2.1`.
+
+Everything else (service groups, `deep`, `restore`, `diagnose`, `status`, UI tweaks) is unchanged from upstream. If you need the other 35 disabled services back, use `restore` as in upstream.
+
 ## Why your Mac is laggy at "low" CPU
 
 On an 8 GB Intel Mac running macOS 15, we measured:
